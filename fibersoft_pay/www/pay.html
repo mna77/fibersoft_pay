@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ title }}</title>
+<style>
+:root { --c: {{ brand.color or "#0f766e" }}; --ink: #0f172a; --mu: #64748b; --line: #e5e9f0; --soft: #f6f8fb; --ok: #16a34a; --bad: #dc2626; --warn: #d97706; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, #fff) 0, #f4f6fa 260px); color: var(--ink); font-size: 14px; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 480px; margin: 0 auto; padding: 18px 14px 40px; }
+.top { display: flex; align-items: center; gap: 10px; margin: 4px 2px 14px; }
+.top img { height: 36px; max-width: 150px; object-fit: contain; }
+.top .nm { font-weight: 800; font-size: 16px; }
+.top .lock { margin-left: auto; font-size: 11px; color: var(--mu); display: flex; align-items: center; gap: 4px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 6px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.06); padding: 18px; margin-bottom: 12px; }
+.amt { text-align: center; padding: 6px 0 2px; }
+.amt small { display: block; color: var(--mu); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.amt b { display: block; font-size: 34px; letter-spacing: -.5px; margin: 4px 0; }
+.meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.meta div { background: var(--soft); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.meta span { display: block; font-size: 11px; color: var(--mu); }
+.meta strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+.pill.ok { background: #dcfce7; color: #15803d; } .pill.warn { background: #fef3c7; color: #b45309; } .pill.bad { background: #fee2e2; color: #b91c1c; } .pill.info { background: #e0f2fe; color: #0369a1; }
+h3 { font-size: 13px; margin: 0 0 10px; color: var(--mu); text-transform: uppercase; letter-spacing: .05em; }
+.ch { display: flex; align-items: center; gap: 12px; width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 8px; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: .12s; }
+.ch:hover { border-color: color-mix(in srgb, var(--c) 50%, #fff); }
+.ch.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 6%, #fff); }
+.ch .ic { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 13px; flex: 0 0 auto; }
+.ch .ic svg { width: 20px; height: 20px; }
+.ch b { display: block; font-size: 14px; } .ch small { color: var(--mu); font-size: 12px; }
+.ch .rd { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #cbd5e1; flex: 0 0 auto; }
+.ch.on .rd { border: 6px solid var(--c); }
+.tag { font-size: 10px; font-weight: 700; background: #fef3c7; color: #92400e; border-radius: 6px; padding: 0 5px; margin-left: 4px; }
+label { display: block; font-size: 12px; font-weight: 600; color: var(--mu); margin: 10px 0 4px; }
+input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; font-size: 15px; font-family: inherit; outline: none; background: #fff; }
+input:focus { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 14%, transparent); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { width: 100%; border: 0; background: var(--c); color: #fff; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 14px; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; padding: 12px; }
+.seg { display: flex; background: var(--soft); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 4px; }
+.seg button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 9px; font-weight: 700; font-size: 13px; color: var(--mu); cursor: pointer; font-family: inherit; }
+.seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.acct { background: var(--soft); border-radius: 14px; padding: 12px; }
+.acct .ln { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.acct .ln:last-child { border: 0; }
+.acct .ln span { color: var(--mu); font-size: 12px; } .acct .ln b { font-size: 14px; word-break: break-all; text-align: right; }
+.copy { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 6px; flex: 0 0 auto; }
+.qr { text-align: center; margin: 10px 0; } .qr img { width: 180px; max-width: 70%; border-radius: 10px; border: 1px solid var(--line); }
+.hint { font-size: 12px; color: var(--mu); line-height: 1.5; margin-top: 8px; }
+.wait { text-align: center; padding: 10px 0; }
+.spin { width: 54px; height: 54px; border-radius: 50%; border: 5px solid color-mix(in srgb, var(--c) 18%, #fff); border-top-color: var(--c); animation: r 1s linear infinite; margin: 8px auto 14px; }
+@keyframes r { to { transform: rotate(360deg); } }
+.big { font-size: 18px; font-weight: 800; margin: 4px 0; }
+.res { text-align: center; padding: 6px 0; }
+.res .ic { width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
+.res .ic svg { width: 34px; height: 34px; }
+.res.ok .ic { background: #dcfce7; color: var(--ok); } .res.bad .ic { background: #fee2e2; color: var(--bad); } .res.warn .ic { background: #fef3c7; color: var(--warn); }
+.receipt { margin-top: 12px; text-align: left; background: var(--soft); border-radius: 12px; padding: 10px 12px; }
+.receipt div { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px; } .receipt span { color: var(--mu); }
+.voucher { font-size: 28px; font-weight: 900; letter-spacing: 3px; background: var(--soft); border: 2px dashed var(--c); border-radius: 14px; padding: 12px; text-align: center; margin: 10px 0; }
+.err { background: #fef2f2; color: #991b1b; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-top: 10px; display: none; }
+.test { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; border-radius: 12px; padding: 8px 12px; font-size: 12px; margin-bottom: 12px; display: none; }
+.foot { text-align: center; color: var(--mu); font-size: 11px; margin-top: 16px; line-height: 1.6; }
+.hist { font-size: 12px; } .hist div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); } .hist div:last-child { border: 0; }
+.skel { height: 14px; background: #eef1f6; border-radius: 6px; margin: 10px 0; animation: p 1.2s infinite; } @keyframes p { 50% { opacity: .5; } }
+.hide { display: none !important; }
+@media print { body { background: #fff; } .noprint { display: none !important; } .card { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+	<div class="top">
+		{% if brand.logo %}<img src="{{ brand.logo }}" alt="{{ brand.name }}">{% else %}<span class="nm">{{ brand.name }}</span>{% endif %}
+		<span class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment</span>
+	</div>
+	<div id="app"><div class="card"><div class="skel" style="width:40%;margin:auto"></div><div class="skel" style="height:34px;width:60%;margin:14px auto"></div><div class="skel"></div><div class="skel" style="width:70%"></div></div></div>
+	<div class="foot noprint">{% if brand.phone %}Need help? Call {{ brand.phone }}<br>{% endif %}Your payment details are sent directly to the payment provider.</div>
+</div>
+<script>
+(() => {
+	const TOKEN = {{ token | tojson }}, CSRF = {{ csrf_token | tojson }};
+	const $app = document.getElementById("app");
+	const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+	const money = (n, c) => `${c === "PKR" || !c ? "Rs" : c} ${Number(n || 0).toLocaleString("en-PK", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+	const ICON = {
+		JazzCash: ["#c8102e", "JC"], Easypaisa: ["#16a34a", "EP"], PayFast: ["#1d4ed8", "card"], Safepay: ["#4338ca", "card"],
+		UPaisa: ["#f97316", "UP"], Raast: ["#1e3a8a", "R"], "Bank Transfer": ["#0f766e", "bank"], SadaPay: ["#ef4444", "SP"], NayaPay: ["#7c3aed", "NP"],
+	};
+	const SVG = {
+		card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+		bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>',
+		ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>',
+		x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+		clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+	};
+	let D = null, sel = null, sub = null, polling = null;
+
+	const api = (m, args, post) => {
+		const opt = { headers: { Accept: "application/json", ["X-" + "Fr" + "appe-CSRF-Token"]: CSRF } };
+		let url = "/api/method/fibersoft_pay.public." + m;
+		if (post) {
+			opt.method = "POST";
+			if (args instanceof FormData) opt.body = args;
+			else { opt.body = new URLSearchParams(args); }
+		} else url += "?" + new URLSearchParams(args);
+		return fetch(url, opt).then(async (r) => {
+			const j = await r.json().catch(() => ({}));
+			if (!r.ok || j.exc_type) {
+				let msg = "Something went wrong. Please try again.";
+				try { const sm = JSON.parse(j._server_messages || "[]"); if (sm.length) msg = JSON.parse(sm[0]).message; } catch (e) { /* ignore */ }
+				if (r.status === 429) msg = "Too many attempts. Please wait a few minutes.";
+				throw new Error(msg.replace(/<[^>]+>/g, ""));
+			}
+			return j.message;
+		});
+	};
+
+	const icon = (c) => {
+		const key = c.provider === "Manual" ? (c.manual && c.manual.method) || c.label : c.provider;
+		const [bg, t] = ICON[key] || ICON[(c.label || "").split(" ")[0]] || ["#0f766e", (c.label || "?").slice(0, 2).toUpperCase()];
+		return `<span class="ic" style="background:${bg}">${SVG[t] || esc(t)}</span>`;
+	};
+	const subtitle = (c) => ({
+		JazzCash: "Approve on your phone with your MPIN", Easypaisa: "Wallet or pay at any Easypaisa shop", PayFast: "Debit / credit card, bank account or Raast",
+		Safepay: "Debit / credit card", Manual: c.manual && c.manual.method === "Raast" ? "Any bank app · scan or send to Raast ID" : "Send money, then upload the receipt",
+	}[c.provider] || "");
+
+	function load() {
+		api("info", { token: TOKEN }).then((d) => {
+			D = d;
+			const q = new URLSearchParams(location.search);
+			if (q.get("txn")) return track(q.get("txn"));
+			render();
+		}).catch((e) => ($app.innerHTML = `<div class="card res bad"><div class="ic">${SVG.x}</div><div class="big">Link not available</div><div class="hint">${esc(e.message)}</div></div>`));
+	}
+
+	function header() {
+		const L = D.link;
+		const st = { Paid: ["ok", "Paid"], "Partly Paid": ["info", "Part paid"], Expired: ["bad", "Expired"], Cancelled: ["bad", "Cancelled"] }[L.status];
+		return `<div class="card"><div class="amt"><small>${L.status === "Paid" ? "Amount paid" : "Amount due"}</small><b>${money(L.status === "Paid" ? L.paid : L.due, L.currency)}</b>${st ? `<span class="pill ${st[0]}">${st[1]}</span>` : ""}</div>
+			<div class="meta"><div style="grid-column:1/-1"><span>For</span><strong>${esc(L.reference ? `${L.reference_type} ${L.reference}` : L.description || "Payment")}</strong></div>
+			<div style="grid-column:1/-1"><span>Billed to</span><strong>${esc(L.party_name || "—")}</strong></div>
+			${L.paid > 0 && L.status !== "Paid" ? `<div><span>Already paid</span><strong>${money(L.paid, L.currency)}</strong></div><div><span>Total</span><strong>${money(L.amount, L.currency)}</strong></div>` : ""}</div></div>`;
+	}
+
+	function render(err) {
+		const L = D.link;
+		if (["Paid", "Expired", "Cancelled"].includes(L.status)) {
+			const ok = L.status === "Paid";
+			const last = D.transactions.find((t) => t.status === "Success");
+			$app.innerHTML = header() + `<div class="card res ${ok ? "ok" : "bad"}"><div class="ic">${ok ? SVG.ok : SVG.x}</div><div class="big">${ok ? "Thank you! This is fully paid." : `This link is ${L.status.toLowerCase()}.`}</div>
+				${ok && last ? (D.transactions.filter((t) => t.status === "Success").length > 1 ? `<div class="receipt">${D.transactions.filter((t) => t.status === "Success").map((t) => `<div><span>${esc(t.on.slice(0, 10))} · ${esc(t.provider === "Manual" ? t.method : t.provider)}</span><b>${money(t.amount, L.currency)}</b></div>`).join("")}<div style="border-top:1px solid var(--line);margin-top:4px;padding-top:6px"><span>Total paid</span><b>${money(L.paid, L.currency)}</b></div></div>` : receipt(last)) : `<div class="hint">${ok ? "" : "Please ask for a new payment link."}</div>`}${ok ? `<button class="btn ghost noprint" onclick="window.print()">Save / print receipt</button>` : ""}</div>`;
+			return;
+		}
+		const chans = D.channels;
+		$app.innerHTML = header() + (chans.some((c) => c.test && c.provider !== "Manual") ? `<div class="test">Test mode — no real money will move.</div>` : "") + `<div class="card noprint"><h3>Choose how to pay</h3>
+			${chans.length ? chans.map((c, i) => `<button class="ch ${sel === c.name ? "on" : ""}" data-ch="${esc(c.name)}">${icon(c)}<div><b>${esc(c.label)}${c.test ? '<span class="tag">TEST</span>' : ""}</b><small>${esc(subtitle(c))}</small></div><span class="rd"></span></button>${sel === c.name ? '<div id="form" style="margin:-2px 0 12px"></div><div class="err" id="err"></div>' : ""}`).join("")
+				: `<div class="hint">No payment methods are available right now. Please contact ${esc(D.brand.name)}.</div>`}
+			${sel ? "" : '<div class="err" id="err"></div>'}</div>
+			${D.transactions.length ? `<div class="card noprint"><h3>Recent attempts</h3><div class="hist">${D.transactions.map((t) => `<div><span>${esc(t.provider)} · ${esc(t.method || "")}</span><b>${money(t.amount, L.currency)} · ${esc(t.status)}</b></div>`).join("")}</div></div>` : ""}`;
+		document.querySelectorAll("[data-ch]").forEach((b) => b.addEventListener("click", () => {
+			sel = sel === b.dataset.ch ? null : b.dataset.ch; sub = null; render();
+			const el = document.querySelector(".ch.on"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+		}));
+		if (sel) form();
+		if (err) showErr(err);
+		if (!sel && chans.length === 1) { sel = chans[0].name; render(); }
+	}
+
+	const showErr = (m) => { const e = document.getElementById("err"); if (e) { e.textContent = m; e.style.display = "block"; } };
+	const amountField = () => (D.link.allow_partial ? `<label>Amount to pay</label><input id="amount" type="number" inputmode="decimal" min="1" max="${D.link.due}" value="${D.link.due}">` : "");
+	const amt = () => (document.getElementById("amount") ? document.getElementById("amount").value : "");
+
+	function form() {
+		const c = D.channels.find((x) => x.name === sel);
+		const $f = document.getElementById("form");
+		const L = D.link;
+		const payBtn = (label) => `<button class="btn" id="go">${label || `Pay ${money(L.due, L.currency)}`}</button>`;
+		if (c.provider === "JazzCash") {
+			sub = sub || "wallet";
+			$f.innerHTML = `<div class="seg" style="margin-top:6px"><button data-sub="wallet" class="${sub === "wallet" ? "on" : ""}">JazzCash wallet</button><button data-sub="card" class="${sub === "card" ? "on" : ""}">Card</button></div>
+				${amountField()}${sub === "wallet" ? `<label>JazzCash mobile number</label><input id="mobile" type="tel" inputmode="numeric" placeholder="03XX XXXXXXX" value="${esc(L.mobile)}">
+				<label>Last 6 digits of your CNIC</label><input id="cnic" type="tel" inputmode="numeric" maxlength="6" placeholder="e.g. 345678">
+				<div class="hint">You will get a prompt on your phone. Enter your JazzCash MPIN to approve.</div>` : `<div class="hint">You will be taken to JazzCash's secure page to enter your card.</div>`}${payBtn()}`;
+		} else if (c.provider === "Easypaisa") {
+			sub = sub || "wallet";
+			$f.innerHTML = `<div class="seg" style="margin-top:6px"><button data-sub="wallet" class="${sub === "wallet" ? "on" : ""}">Easypaisa wallet</button><button data-sub="voucher" class="${sub === "voucher" ? "on" : ""}">Pay at a shop</button></div>
+				${amountField()}<label>${sub === "wallet" ? "Easypaisa mobile number" : "Your mobile number"}</label><input id="mobile" type="tel" inputmode="numeric" placeholder="03XX XXXXXXX" value="${esc(L.mobile)}">
+				<div class="hint">${sub === "wallet" ? "Approve the payment in your Easypaisa app when it pops up." : "You'll get a voucher number. Pay it at any Easypaisa shop or in the app."}</div>${payBtn(sub === "voucher" ? "Get voucher" : null)}`;
+		} else if (c.provider === "PayFast" || c.provider === "Safepay") {
+			sub = "card";
+			$f.innerHTML = `${amountField()}<div class="row"><div><label>Mobile</label><input id="mobile" type="tel" value="${esc(L.mobile)}" placeholder="03XX XXXXXXX"></div><div><label>Email</label><input id="email" type="email" value="${esc(L.email)}" placeholder="optional"></div></div>
+				<div class="hint">You'll continue on a secure checkout page. Your card details are never shared with ${esc(D.brand.name)}.</div>${payBtn("Continue to secure checkout")}`;
+		} else {
+			sub = "manual";
+			const m = c.manual || {};
+			$f.innerHTML = `<div class="acct" style="margin-top:6px">${m.title ? line("Account title", m.title) : ""}${m.account ? line(m.method === "Raast" ? "Raast ID / IBAN" : m.method === "Bank Transfer" ? "IBAN / account" : "Account / wallet", m.account, true) : ""}${m.bank ? line("Bank", m.bank) : ""}
+				${line("Amount", money(L.due, L.currency), false, L.due)}</div>${m.qr ? `<div class="qr"><img src="${esc(m.qr)}" alt="QR code"><div class="hint">Scan with your bank or wallet app</div></div>` : ""}
+				${m.instructions ? `<div class="hint">${esc(m.instructions)}</div>` : ""}${amountField()}
+				<label>Transaction ID (TID) from your receipt</label><input id="ref" placeholder="e.g. 0123456789">
+				<label>Upload receipt / screenshot</label><input id="file" type="file" accept="image/*,application/pdf">
+				<label>Your name</label><input id="payer" value="${esc(L.party_name || "")}">
+				${payBtn("I have paid — send receipt")}`;
+			$f.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); }));
+		}
+		$f.querySelectorAll("[data-sub]").forEach((b) => b.addEventListener("click", () => { sub = b.dataset.sub; form(); }));
+		const $a = document.getElementById("amount"), $g = document.getElementById("go");
+		if ($a && /^Pay /.test($g.textContent)) $a.addEventListener("input", () => ($g.textContent = `Pay ${money($a.value || 0, L.currency)}`));
+		document.getElementById("go").addEventListener("click", () => go(c));
+	}
+	const line = (k, v, copy, raw) => `<div class="ln"><span>${esc(k)}</span><b>${esc(v)}${copy || raw ? `<button class="copy" data-copy="${esc(raw || v)}">Copy</button>` : ""}</b></div>`;
+
+	function go(c) {
+		const btn = document.getElementById("go");
+		const val = (id) => (document.getElementById(id) ? document.getElementById(id).value.trim() : "");
+		document.getElementById("err").style.display = "none";
+		if (sub === "manual") {
+			const fd = new FormData();
+			fd.append("token", TOKEN); fd.append("channel", c.name); fd.append("amount", amt()); fd.append("reference", val("ref")); fd.append("payer_name", val("payer"));
+			const f = document.getElementById("file").files[0];
+			if (f) fd.append("file", f, f.name);
+			if (!f && !val("ref")) return showErr("Add the transaction ID or upload a receipt.");
+			btn.disabled = true; btn.textContent = "Sending…";
+			return api("proof", fd, true).then((t) => result(t)).catch((e) => { btn.disabled = false; btn.textContent = "I have paid — send receipt"; showErr(e.message); });
+		}
+		const args = { token: TOKEN, channel: c.name, method: sub, amount: amt(), mobile: val("mobile"), cnic: val("cnic"), email: val("email") };
+		if (sub === "wallet" && !/^0?3\d{9}$/.test(args.mobile.replace(/\D/g, "").replace(/^92/, "0"))) return showErr("Enter a valid mobile number, e.g. 03001234567");
+		if (c.provider === "JazzCash" && sub === "wallet" && !/^\d{6}$/.test(args.cnic)) return showErr("Enter the last 6 digits of your CNIC");
+		btn.disabled = true;
+		if (sub === "wallet") waiting(c);
+		else btn.textContent = "Please wait…";
+		api("start", args, true).then((t) => {
+			if (t.redirect) return redirect(t.redirect);
+			if (t.voucher && t.status === "Pending") return voucher(t);
+			if (t.status === "Pending") return track(t.id);
+			result(t);
+		}).catch((e) => { render(e.message); });
+	}
+
+	function waiting(c) {
+		let s = 90;
+		$app.innerHTML = header() + `<div class="card wait"><div class="spin"></div><div class="big">Check your phone</div>
+			<div class="hint">A payment request was sent to your ${esc(c.label)} account.<br>Open the notification and enter your MPIN to approve.</div><div class="hint" id="cd">${s}s</div></div>`;
+		clearInterval(polling);
+		polling = setInterval(() => { s -= 1; const e = document.getElementById("cd"); if (e) e.textContent = s > 0 ? `${s}s` : "Still waiting for confirmation…"; if (s <= 0) clearInterval(polling); }, 1000);
+	}
+
+	function redirect(r) {
+		if ((r.method || "GET").toUpperCase() === "GET") { location.href = r.url; return; }
+		const f = document.createElement("form");
+		f.method = "POST"; f.action = r.url;
+		Object.entries(r.fields || {}).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v == null ? "" : v; f.appendChild(i); });
+		document.body.appendChild(f); f.submit();
+	}
+
+	function voucher(t) {
+		$app.innerHTML = header() + `<div class="card res warn"><div class="ic">${SVG.clock}</div><div class="big">Your Easypaisa voucher</div>
+			<div class="voucher">${esc(t.voucher.token)}</div><button class="btn ghost" id="cpv">Copy voucher number</button>
+			<div class="hint">Pay this voucher at any Easypaisa shop, or in the Easypaisa app under <b>Bill payments → Online payments</b>.<br>This page updates automatically once paid.</div></div>`;
+		document.getElementById("cpv").onclick = () => navigator.clipboard && navigator.clipboard.writeText(t.voucher.token);
+		track(t.id, true);
+	}
+
+	function track(id, quiet) {
+		if (!quiet) $app.innerHTML = header() + `<div class="card wait"><div class="spin"></div><div class="big">Confirming your payment…</div><div class="hint">This usually takes a few seconds. Please don't close this page.</div></div>`;
+		let n = 0;
+		clearInterval(polling);
+		const tick = () => api("status", { token: TOKEN, txn: id }).then((t) => {
+			n += 1;
+			if (["Success", "Failed", "Rejected", "Awaiting Verification"].includes(t.status)) { clearInterval(polling); return result(t); }
+			if (n > 100) { clearInterval(polling); result(t); }
+		}).catch(() => {});
+		tick();
+		polling = setInterval(tick, quiet ? 8000 : 4000);
+	}
+
+	function receipt(t) {
+		return `<div class="receipt"><div><span>Amount</span><b>${money(t.amount, D.link.currency)}</b></div><div><span>Paid with</span><b>${esc(t.provider === "Manual" ? t.method : t.provider)}</b></div>
+			${t.ref ? `<div><span>Reference</span><b>${esc(t.ref)}</b></div>` : ""}${t.on ? `<div><span>Date</span><b>${esc(t.on.slice(0, 16))}</b></div>` : ""}
+			<div><span>For</span><b>${esc(D.link.reference || D.link.description || "")}</b></div></div>`;
+	}
+
+	function result(t) {
+		clearInterval(polling);
+		const ok = t.status === "Success", wait = t.status === "Awaiting Verification" || t.status === "Pending";
+		const cls = ok ? "ok" : wait ? "warn" : "bad";
+		const title = ok ? "Payment successful" : t.status === "Awaiting Verification" ? "Receipt received" : wait ? "Payment pending" : "Payment not completed";
+		const msg = ok ? `Thank you! ${esc(D.brand.name)} has received your payment.` : t.status === "Awaiting Verification" ? `Thank you. ${esc(D.brand.name)} will confirm your payment shortly.` : esc(t.message || "Please try again or choose another method.");
+		$app.innerHTML = header().replace(/Amount due<\/small><b>[^<]*/, ok ? `Amount paid</small><b>${money(t.amount, D.link.currency)}` : "$&") + `<div class="card res ${cls}"><div class="ic">${ok ? SVG.ok : wait ? SVG.clock : SVG.x}</div><div class="big">${title}</div><div class="hint">${msg}</div>
+			${ok || wait ? receipt(t) : ""}${ok ? `<button class="btn ghost noprint" onclick="window.print()">Save / print receipt</button>` : ""}
+			${!ok ? `<button class="btn noprint" id="again">${wait ? "Back" : "Try again"}</button>` : ""}${ok && D.link.due - t.amount > 0.5 ? `<button class="btn noprint" id="again">Pay the remaining amount</button>` : ""}</div>`;
+		const a = document.getElementById("again");
+		if (a) a.onclick = () => { history.replaceState({}, "", location.pathname); load(); };
+	}
+
+	load();
+})();
+</script>
+</body>
+</html>

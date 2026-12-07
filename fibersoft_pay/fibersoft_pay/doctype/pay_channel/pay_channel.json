@@ -1,0 +1,402 @@
+{
+ "actions": [],
+ "autoname": "field:channel_name",
+ "creation": "2026-12-07 15:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "channel_name",
+  "provider",
+  "enabled",
+  "test_mode",
+  "cb1",
+  "company",
+  "display_label",
+  "sort_order",
+  "status",
+  "s_cred",
+  "merchant_id",
+  "api_username",
+  "api_password",
+  "cb2",
+  "secret_key",
+  "public_key",
+  "webhook_secret",
+  "account_number",
+  "api_url",
+  "s_manual",
+  "manual_method",
+  "account_title",
+  "account_no",
+  "cb3",
+  "bank_name",
+  "qr_image",
+  "instructions",
+  "require_proof",
+  "s_rules",
+  "min_amount",
+  "max_amount",
+  "cb4",
+  "fee_percent",
+  "fee_fixed",
+  "supports_payout",
+  "s_acc",
+  "mode_of_payment",
+  "paid_to_account",
+  "cb5",
+  "fee_account",
+  "cost_center",
+  "s_stats",
+  "last_error",
+  "last_checked",
+  "collected_total",
+  "transactions_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "channel_name",
+   "fieldtype": "Data",
+   "idx": 1,
+   "in_list_view": 1,
+   "label": "Channel Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "idx": 2,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Provider",
+   "options": "JazzCash\nEasypaisa\nPayFast\nSafepay\nManual\nPayout API",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "idx": 3,
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "1",
+   "fieldname": "test_mode",
+   "fieldtype": "Check",
+   "idx": 4,
+   "label": "Sandbox / Test Mode"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "idx": 6,
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "description": "e.g. JazzCash, Easypaisa, Card / Raast, UPaisa",
+   "fieldname": "display_label",
+   "fieldtype": "Data",
+   "idx": 7,
+   "label": "Label on Pay Page"
+  },
+  {
+   "default": "10",
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "idx": 8,
+   "label": "Sort Order"
+  },
+  {
+   "default": "Not Tested",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 9,
+   "label": "Status",
+   "options": "Not Tested\nConnected\nError",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!['Manual'].includes(doc.provider)",
+   "fieldname": "s_cred",
+   "fieldtype": "Section Break",
+   "idx": 10,
+   "label": "Credentials"
+  },
+  {
+   "fieldname": "merchant_id",
+   "fieldtype": "Data",
+   "idx": 11,
+   "label": "Merchant ID / Store ID"
+  },
+  {
+   "fieldname": "api_username",
+   "fieldtype": "Data",
+   "idx": 12,
+   "label": "Username / Merchant Name"
+  },
+  {
+   "fieldname": "api_password",
+   "fieldtype": "Password",
+   "idx": 13,
+   "label": "Password"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 14
+  },
+  {
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "idx": 15,
+   "label": "Integrity Salt / Secured Key / Secret Key"
+  },
+  {
+   "fieldname": "public_key",
+   "fieldtype": "Data",
+   "idx": 16,
+   "label": "Public Key / API Key"
+  },
+  {
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "idx": 17,
+   "label": "Webhook Secret"
+  },
+  {
+   "description": "Easypaisa: your merchant account number (for status inquiry)",
+   "fieldname": "account_number",
+   "fieldtype": "Data",
+   "idx": 18,
+   "label": "Merchant Account Number"
+  },
+  {
+   "fieldname": "api_url",
+   "fieldtype": "Data",
+   "idx": 19,
+   "label": "API URL (Payout API only)"
+  },
+  {
+   "depends_on": "eval:doc.provider=='Manual'",
+   "fieldname": "s_manual",
+   "fieldtype": "Section Break",
+   "idx": 20,
+   "label": "Account Details (shown to the customer)"
+  },
+  {
+   "fieldname": "manual_method",
+   "fieldtype": "Select",
+   "idx": 21,
+   "label": "Method",
+   "options": "UPaisa\nRaast\nBank Transfer\nJazzCash (personal / till)\nEasypaisa (personal / till)\nSadaPay\nNayaPay\nOther"
+  },
+  {
+   "fieldname": "account_title",
+   "fieldtype": "Data",
+   "idx": 22,
+   "label": "Account Title"
+  },
+  {
+   "fieldname": "account_no",
+   "fieldtype": "Data",
+   "idx": 23,
+   "label": "Account / Wallet / IBAN / Raast ID"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 24
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "idx": 25,
+   "label": "Bank Name"
+  },
+  {
+   "fieldname": "qr_image",
+   "fieldtype": "Attach Image",
+   "idx": 26,
+   "label": "QR Code (from your bank / wallet)"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Small Text",
+   "idx": 27,
+   "label": "Instructions"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_proof",
+   "fieldtype": "Check",
+   "idx": 28,
+   "label": "Customer must upload proof"
+  },
+  {
+   "fieldname": "s_rules",
+   "fieldtype": "Section Break",
+   "idx": 29,
+   "label": "Limits & Fees"
+  },
+  {
+   "fieldname": "min_amount",
+   "fieldtype": "Currency",
+   "idx": 30,
+   "label": "Minimum Amount"
+  },
+  {
+   "description": "0 = no limit. Wallets usually allow up to the customer's daily limit.",
+   "fieldname": "max_amount",
+   "fieldtype": "Currency",
+   "idx": 31,
+   "label": "Maximum Amount"
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break",
+   "idx": 32
+  },
+  {
+   "fieldname": "fee_percent",
+   "fieldtype": "Percent",
+   "idx": 33,
+   "label": "Gateway Fee %"
+  },
+  {
+   "fieldname": "fee_fixed",
+   "fieldtype": "Currency",
+   "idx": 34,
+   "label": "Fixed Fee per Payment"
+  },
+  {
+   "fieldname": "supports_payout",
+   "fieldtype": "Check",
+   "idx": 35,
+   "label": "Use for payouts"
+  },
+  {
+   "fieldname": "s_acc",
+   "fieldtype": "Section Break",
+   "idx": 36,
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "idx": 37,
+   "label": "Mode Of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "fieldname": "paid_to_account",
+   "fieldtype": "Link",
+   "idx": 38,
+   "label": "Receive into Account (Bank/Wallet)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb5",
+   "fieldtype": "Column Break",
+   "idx": 39
+  },
+  {
+   "fieldname": "fee_account",
+   "fieldtype": "Link",
+   "idx": 40,
+   "label": "Gateway Fee Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "idx": 41,
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "s_stats",
+   "fieldtype": "Section Break",
+   "idx": 42,
+   "label": "Activity"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "idx": 43,
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_checked",
+   "fieldtype": "Datetime",
+   "idx": 44,
+   "label": "Last Checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "collected_total",
+   "fieldtype": "Currency",
+   "idx": 45,
+   "label": "Collected Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transactions_count",
+   "fieldtype": "Int",
+   "idx": 46,
+   "label": "Transactions Count",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-07 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibersoft Pay",
+ "name": "Pay Channel",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Payments Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Payments User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "channel_name",
+ "track_changes": 1
+}

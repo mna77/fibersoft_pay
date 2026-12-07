@@ -1,0 +1,177 @@
+{
+ "doctype": "Workspace",
+ "name": "Digital Payments",
+ "label": "Digital Payments",
+ "title": "Digital Payments",
+ "module": "Fibersoft Pay",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "wallet",
+ "sequence_id": 33.0,
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Digital Payments</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payments Hub\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Links\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Transactions\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payout Batches\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Beneficiaries\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Channels\", \"col\": 3}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Settings\", \"col\": 3}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Digital Payments\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "Payments Hub",
+   "type": "Page",
+   "link_to": "payments-hub",
+   "color": "Green"
+  },
+  {
+   "label": "Payment Links",
+   "type": "DocType",
+   "link_to": "Pay Link",
+   "color": "Blue",
+   "doc_view": "List"
+  },
+  {
+   "label": "Transactions",
+   "type": "DocType",
+   "link_to": "Pay Transaction",
+   "color": "Grey",
+   "doc_view": "List"
+  },
+  {
+   "label": "Payout Batches",
+   "type": "DocType",
+   "link_to": "Payout Batch",
+   "color": "Orange",
+   "doc_view": "List"
+  },
+  {
+   "label": "Beneficiaries",
+   "type": "DocType",
+   "link_to": "Pay Beneficiary",
+   "color": "Purple",
+   "doc_view": "List"
+  },
+  {
+   "label": "Channels",
+   "type": "DocType",
+   "link_to": "Pay Channel",
+   "color": "Cyan",
+   "doc_view": "List"
+  },
+  {
+   "label": "Settings",
+   "type": "DocType",
+   "link_to": "Pay Settings",
+   "color": "Grey",
+   "doc_view": ""
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Digital Payments",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 6,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": null
+  },
+  {
+   "type": "Link",
+   "label": "Payments Hub",
+   "link_type": "Page",
+   "link_to": "payments-hub",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Pay Link",
+   "link_type": "DocType",
+   "link_to": "Pay Link",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Pay Transaction",
+   "link_type": "DocType",
+   "link_to": "Pay Transaction",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Payout Batch",
+   "link_type": "DocType",
+   "link_to": "Payout Batch",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Pay Beneficiary",
+   "link_type": "DocType",
+   "link_to": "Pay Beneficiary",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Pay Channel",
+   "link_type": "DocType",
+   "link_to": "Pay Channel",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  }
+ ],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "roles": [
+  {
+   "role": "Payments Manager"
+  },
+  {
+   "role": "Payments User"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  }
+ ],
+ "creation": "2026-12-07 15:00:00.000000",
+ "modified": "2026-12-07 15:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "extends_another_page": 0,
+ "for_user": "",
+ "parent_page": "",
+ "hide_custom": 0
+}

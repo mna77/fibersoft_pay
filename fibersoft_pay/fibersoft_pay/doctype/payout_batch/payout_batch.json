@@ -1,0 +1,242 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-07 15:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "title",
+  "status",
+  "company",
+  "cb1",
+  "posting_date",
+  "channel",
+  "paid_from_account",
+  "mode_of_payment",
+  "s_items",
+  "items",
+  "s_tot",
+  "total_amount",
+  "item_count",
+  "cb2",
+  "paid_amount",
+  "paid_count",
+  "s_appr",
+  "submitted_by",
+  "approved_by",
+  "cb3",
+  "approved_on",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "default": "PO-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "idx": 1,
+   "label": "Naming Series",
+   "options": "PO-.YYYY.-"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "idx": 2,
+   "in_list_view": 1,
+   "label": "Title"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 3,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nPending Approval\nApproved\nProcessing\nCompleted\nPartly Completed\nRejected\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "idx": 4,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "idx": 6,
+   "label": "Posting Date"
+  },
+  {
+   "description": "Optional: send through a payout API. Leave empty to use a bulk upload file.",
+   "fieldname": "channel",
+   "fieldtype": "Link",
+   "idx": 7,
+   "label": "Payout Channel (API)",
+   "options": "Pay Channel"
+  },
+  {
+   "fieldname": "paid_from_account",
+   "fieldtype": "Link",
+   "idx": 8,
+   "label": "Pay From Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "idx": 9,
+   "label": "Mode Of Payment",
+   "options": "Mode of Payment"
+  },
+  {
+   "fieldname": "s_items",
+   "fieldtype": "Section Break",
+   "idx": 10,
+   "label": "Payments"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "idx": 11,
+   "label": "Items",
+   "options": "Payout Item"
+  },
+  {
+   "fieldname": "s_tot",
+   "fieldtype": "Section Break",
+   "idx": 12,
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "idx": 13,
+   "in_list_view": 1,
+   "label": "Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_count",
+   "fieldtype": "Int",
+   "idx": 14,
+   "label": "Item Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 15
+  },
+  {
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "idx": 16,
+   "label": "Paid Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paid_count",
+   "fieldtype": "Int",
+   "idx": 17,
+   "label": "Paid Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s_appr",
+   "fieldtype": "Section Break",
+   "idx": 18,
+   "label": "Approval"
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Link",
+   "idx": 19,
+   "label": "Submitted By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "idx": 20,
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 21
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "idx": 22,
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "idx": 23,
+   "label": "Remarks"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-07 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibersoft Pay",
+ "name": "Payout Batch",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Payments Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Payments User",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

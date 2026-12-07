@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 15:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "brand_name",
+  "brand_logo",
+  "brand_color",
+  "support_phone",
+  "cb1",
+  "public_site_url",
+  "link_expiry_days",
+  "reminder_days",
+  "auto_payment_entry",
+  "s_auto",
+  "auto_doctypes",
+  "auto_send",
+  "cb2",
+  "whatsapp_template",
+  "s_payout",
+  "maker_checker",
+  "payout_limit",
+  "cb3",
+  "bulk_file_columns"
+ ],
+ "fields": [
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "idx": 1,
+   "label": "Name on Pay Page"
+  },
+  {
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "idx": 2,
+   "label": "Logo"
+  },
+  {
+   "default": "#0f766e",
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "idx": 3,
+   "label": "Brand Color"
+  },
+  {
+   "fieldname": "support_phone",
+   "fieldtype": "Data",
+   "idx": 4,
+   "label": "Support Phone"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "description": "https address customers and payment platforms can reach",
+   "fieldname": "public_site_url",
+   "fieldtype": "Data",
+   "idx": 6,
+   "label": "Public Site URL"
+  },
+  {
+   "default": "7",
+   "fieldname": "link_expiry_days",
+   "fieldtype": "Int",
+   "idx": 7,
+   "label": "Links expire after (days)"
+  },
+  {
+   "default": "2",
+   "fieldname": "reminder_days",
+   "fieldtype": "Int",
+   "idx": 8,
+   "label": "Remind before expiry (days)"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_payment_entry",
+   "fieldtype": "Check",
+   "idx": 9,
+   "label": "Create Payment Entry automatically"
+  },
+  {
+   "fieldname": "s_auto",
+   "fieldtype": "Section Break",
+   "idx": 10,
+   "label": "Automatic links"
+  },
+  {
+   "description": "One per line, e.g. Sales Invoice",
+   "fieldname": "auto_doctypes",
+   "fieldtype": "Small Text",
+   "idx": 11,
+   "label": "Create a link when these are submitted"
+  },
+  {
+   "default": "Don't send",
+   "fieldname": "auto_send",
+   "fieldtype": "Select",
+   "idx": 12,
+   "label": "Auto Send",
+   "options": "Don't send\nEmail\nWhatsApp (opens for user)"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 13
+  },
+  {
+   "default": "Dear {party_name}, please pay {currency} {amount} for {reference_name} securely here: {pay_url} \u2014 {brand}",
+   "fieldname": "whatsapp_template",
+   "fieldtype": "Small Text",
+   "idx": 14,
+   "label": "WhatsApp / SMS message"
+  },
+  {
+   "fieldname": "s_payout",
+   "fieldtype": "Section Break",
+   "idx": 15,
+   "label": "Payouts"
+  },
+  {
+   "default": "1",
+   "fieldname": "maker_checker",
+   "fieldtype": "Check",
+   "idx": 16,
+   "label": "Approver must be different from creator"
+  },
+  {
+   "fieldname": "payout_limit",
+   "fieldtype": "Currency",
+   "idx": 17,
+   "label": "Batches above this need a Payments Manager"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 18
+  },
+  {
+   "default": "beneficiary_name,method,account_no,bank_name,amount,reference_name,cnic",
+   "description": "Comma separated; match your bank or wallet portal's upload format",
+   "fieldname": "bulk_file_columns",
+   "fieldtype": "Small Text",
+   "idx": 19,
+   "label": "Bulk file columns"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-07 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibersoft Pay",
+ "name": "Pay Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Payments Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

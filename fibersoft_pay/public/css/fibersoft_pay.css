@@ -1,0 +1,6 @@
+.fpay-share { text-align: center; }
+.fpay-amt { font-size: 26px; font-weight: 800; letter-spacing: -.4px; } .fpay-amt small { display: block; font-size: 12px; font-weight: 500; color: var(--text-muted, #64748b); }
+.fpay-url { display: flex; gap: 6px; margin: 12px 0; } .fpay-url input { font-size: 12px; }
+.fpay-qr svg { width: 170px; height: 170px; margin: 4px auto; display: block; }
+.fpay-acts { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.fpay-strip { font-size: 12px; }

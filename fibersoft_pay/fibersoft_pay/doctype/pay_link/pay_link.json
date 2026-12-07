@@ -1,0 +1,321 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-07 15:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "status",
+  "reference_doctype",
+  "reference_name",
+  "company",
+  "cb1",
+  "party_type",
+  "party",
+  "party_name",
+  "contact_mobile",
+  "contact_email",
+  "s_amt",
+  "currency",
+  "amount",
+  "allow_partial",
+  "cb2",
+  "paid_amount",
+  "outstanding",
+  "expires_on",
+  "s_ch",
+  "channels",
+  "description",
+  "s_link",
+  "token",
+  "pay_url",
+  "cb3",
+  "sent_via",
+  "sent_on",
+  "reminders_sent",
+  "views"
+ ],
+ "fields": [
+  {
+   "default": "PL-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "idx": 1,
+   "label": "Naming Series",
+   "options": "PL-.YYYY.-"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 2,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nSent\nPartly Paid\nPaid\nExpired\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "idx": 3,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Reference Doctype",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "idx": 4,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Reference Name",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "idx": 5,
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "idx": 7,
+   "label": "Party Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "idx": 8,
+   "in_list_view": 1,
+   "label": "Party",
+   "options": "party_type"
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "idx": 9,
+   "label": "Party Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contact_mobile",
+   "fieldtype": "Data",
+   "idx": 10,
+   "label": "Customer Mobile"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "idx": 11,
+   "label": "Customer Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "s_amt",
+   "fieldtype": "Section Break",
+   "idx": 12,
+   "label": "Amount"
+  },
+  {
+   "default": "PKR",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "idx": 13,
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "idx": 14,
+   "in_list_view": 1,
+   "label": "Amount",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "allow_partial",
+   "fieldtype": "Check",
+   "idx": 15,
+   "label": "Allow part payment"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 16
+  },
+  {
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "idx": 17,
+   "in_list_view": 1,
+   "label": "Paid Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding",
+   "fieldtype": "Currency",
+   "idx": 18,
+   "label": "Outstanding",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Datetime",
+   "idx": 19,
+   "label": "Expires On"
+  },
+  {
+   "fieldname": "s_ch",
+   "fieldtype": "Section Break",
+   "idx": 20,
+   "label": "Channels"
+  },
+  {
+   "description": "Leave empty to offer every enabled channel",
+   "fieldname": "channels",
+   "fieldtype": "Small Text",
+   "idx": 21,
+   "label": "Allowed Channels"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "idx": 22,
+   "label": "Description"
+  },
+  {
+   "fieldname": "s_link",
+   "fieldtype": "Section Break",
+   "idx": 23,
+   "label": "Link"
+  },
+  {
+   "fieldname": "token",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "idx": 24,
+   "label": "Token",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "pay_url",
+   "fieldtype": "Data",
+   "idx": 25,
+   "label": "Payment Link",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 26
+  },
+  {
+   "fieldname": "sent_via",
+   "fieldtype": "Data",
+   "idx": 27,
+   "label": "Sent Via",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "idx": 28,
+   "label": "Sent On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminders_sent",
+   "fieldtype": "Int",
+   "idx": 29,
+   "label": "Reminders Sent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "views",
+   "fieldtype": "Int",
+   "idx": 30,
+   "label": "Views",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-07 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibersoft Pay",
+ "name": "Pay Link",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Payments Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Payments User",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "party_name",
+ "track_changes": 1
+}
